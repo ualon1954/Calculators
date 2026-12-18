@@ -1,0 +1,13 @@
+backend/
+tests/
+outputs/
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.xlsx
+*.csv
+*.local.json
+.DS_Store
+Thumbs.db
