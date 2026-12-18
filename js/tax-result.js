@@ -1,4 +1,4 @@
-// Frontend version: Q019
+// Frontend version: Q020
 'use strict';
 const TaxResult={
 amount(value){return new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)},
