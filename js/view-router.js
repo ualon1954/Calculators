@@ -1,4 +1,4 @@
-// Frontend version: Q018
+// Frontend version: Q019
 'use strict';
 const ViewRouter=(()=>{
  const views=Array.from(document.querySelectorAll('#app-main > [data-view]'));let active='';

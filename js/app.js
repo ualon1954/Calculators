@@ -1,4 +1,4 @@
-// Frontend version: Q018
+// Frontend version: Q019
 'use strict';
 let mode='salary',indices=[],taxRevision=0,cpiRevision=0,taxController=null,cpiController=null,cpiWasCleared=false;
 function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''})}

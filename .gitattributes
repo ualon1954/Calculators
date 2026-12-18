@@ -1,6 +1,16 @@
 * text=auto
-*.bat text eol=crlf
-*.ps1 text eol=crlf
 *.html text eol=lf
-*.js text eol=lf
 *.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+CNAME text eol=lf
+.gitattributes text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.svg text eol=lf
+
+# Preserve local editor settings without line-ending conversion.
+.vscode/** -text

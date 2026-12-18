@@ -1,4 +1,4 @@
-// Frontend version: Q018
+// Frontend version: Q019
 'use strict';
 const CpiSync={pending:null,attempted:false,
 parse(raw){const series=raw?.month?.find(x=>Number(x.code)===120010);if(!Array.isArray(series?.date)||!series.date.length)throw Error('הנתונים אינם מסדרת מדד המחירים לצרכן של הלמ״ס');return series.date.map(d=>({month:String(d.year)+'-'+String(d.month).padStart(2,'0'),value:d.currBase?.value,base:d.currBase?.baseDesc}))},
