@@ -1,4 +1,4 @@
-// Frontend version: Q036
+// Frontend version: Q037
 'use strict';
 const InputFields=(()=>{
  const moneyIds=["property-buy","property-sell","property-purchaseTax","property-buyLegal","property-buyBroker","property-buyOther","property-renovation","property-sellLegal","property-sellBroker","property-sellOther",'salary','pension','amount','retirement-grants','retirement-capitalization','retirement-prior190','spread-amount','spread-other','spread-pension'],numericIds=['points','exemption'],ids=[...moneyIds,...numericIds];
@@ -14,6 +14,9 @@ const InputFields=(()=>{
  function validateForm(formId){const form=$(formId);let ok=true;for(const id of ids){const field=$(id);if(form.contains(field)&&!validate(id))ok=false}if(!form.reportValidity())ok=false;return ok}
  function reset(formId){const form=$(formId);for(const id of ids){const field=$(id);if(form.contains(field)){delete field.dataset.validated;message(field,'')}}}
  function setMoney(id,value){$(id).value=String(value);format($(id));validate(id,false)}
- for(const id of ids){const field=$(id),hint=document.createElement('small');hint.id=id+'-validation';hint.className='field-validation';hint.hidden=true;hint.setAttribute('aria-live','polite');field.insertAdjacentElement('afterend',hint);const described=field.getAttribute('aria-describedby');field.setAttribute('aria-describedby',((described||'')+' '+hint.id).trim());field.addEventListener('input',()=>{if(moneyIds.includes(id))format(field);validate(id)});field.addEventListener('blur',()=>validate(id));if(moneyIds.includes(id))format(field)}
- return {raw,format,validate,validateForm,reset,refreshTaxMode,setMoney};
+ function bind(id){const field=$(id),hint=document.createElement('small');hint.id=id+'-validation';hint.className='field-validation';hint.hidden=true;hint.setAttribute('aria-live','polite');field.insertAdjacentElement('afterend',hint);const described=field.getAttribute('aria-describedby');field.setAttribute('aria-describedby',((described||'')+' '+hint.id).trim());field.addEventListener('input',()=>{if(moneyIds.includes(id))format(field);validate(id)});field.addEventListener('blur',()=>validate(id));if(moneyIds.includes(id))format(field)}
+ for(const id of ids)bind(id);
+ function registerMoney(field){if(ids.includes(field.id))return;moneyIds.push(field.id);ids.push(field.id);bind(field.id)}
+ function unregisterMoney(id){for(const list of [moneyIds,ids]){const at=list.indexOf(id);if(at>=0)list.splice(at,1)}}
+ return {raw,format,validate,validateForm,reset,refreshTaxMode,setMoney,registerMoney,unregisterMoney};
 })();

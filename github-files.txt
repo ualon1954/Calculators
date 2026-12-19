@@ -2,6 +2,7 @@
 .gitattributes
 .gitignore
 .nojekyll
+CNAME
 README_PUBLISH_HE.html
 README_PUBLISH_HE.txt
 UPGRADE_HE.txt
@@ -26,6 +27,7 @@ js/navigation.js
 js/property-cpi.js
 js/property-gain.js
 js/property-groups.js
+js/property-renovations.js
 js/result-panels.js
 js/retirement.js
 js/tax-result.js
