@@ -17,6 +17,7 @@ js/auth.js
 js/config.js
 js/cpi-result.js
 js/cpi-sync.js
+js/date-fields.js
 js/grant-spread.js
 js/input-fields.js
 js/login-gate.js

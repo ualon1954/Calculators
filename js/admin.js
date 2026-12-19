@@ -1,4 +1,4 @@
-// Frontend version: Q030
+// Frontend version: Q031
 'use strict';let editingId=null;
 const roles={admin:'מנהל מערכת',manager:'מנהל נתונים',user:'משתמש'},defaults={admin:['tax','cpi','status','refresh','users','audit'],manager:['tax','cpi','status','refresh'],user:['tax','cpi']};
 const actionLabels={'auth.login':'כניסה למערכת','auth.login.failed':'ניסיון כניסה שנכשל','auth.bootstrap':'הפעלת מנהל ראשוני','auth.password.changed':'החלפת סיסמה','users.create':'יצירת משתמש','users.update':'עדכון משתמש','data.refresh':'רענון מקורות','cpi.import':'סנכרון מדדים דרך מנהל','auth.default.created':'יצירת מנהל להתקנה ראשונה'};

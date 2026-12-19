@@ -1,4 +1,4 @@
-// Frontend version: Q030
+// Frontend version: Q031
 'use strict';
 const RetirementUI=(()=>{
  let revision=0,controller=null,last=null;

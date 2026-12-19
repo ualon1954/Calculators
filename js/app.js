@@ -1,7 +1,7 @@
-// Frontend version: Q030
+// Frontend version: Q031
 'use strict';
 let mode='salary',indices=[],taxRevision=0,cpiRevision=0,taxController=null,cpiController=null,cpiWasCleared=false;
-function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''});InputFields.reset(form)}
+function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''});InputFields.reset(form);if(typeof DateFields!=='undefined')DateFields.refresh()}
 function invalidateTax(immediate=false){$('tax-transfer-note').hidden=true;taxRevision++;taxController?.abort();ResultPanels.hide('tax-result',immediate);$('tax-error').textContent=''}
 function invalidateCpi(immediate=false){cpiRevision++;cpiController?.abort();ResultPanels.hide('cpi-result',immediate);$('cpi-error').textContent=''}
 function clearTax(focus=true){$('tax-transfer-note').hidden=true;invalidateTax(!focus);blankInputs('tax-form');if(focus)$('year').focus()}
