@@ -1,4 +1,4 @@
-// Frontend version: Q020
+// Frontend version: Q030
 (function(){
 'use strict';
 const dialog=document.getElementById('login-screen'),message=document.getElementById('login-message'),form=document.getElementById('login-form');

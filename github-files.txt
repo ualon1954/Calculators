@@ -17,9 +17,12 @@ js/auth.js
 js/config.js
 js/cpi-result.js
 js/cpi-sync.js
+js/grant-spread.js
+js/input-fields.js
 js/login-gate.js
 js/navigation.js
 js/result-panels.js
+js/retirement.js
 js/tax-result.js
 js/version.js
 js/view-router.js

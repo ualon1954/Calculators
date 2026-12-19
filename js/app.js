@@ -1,19 +1,19 @@
-// Frontend version: Q020
+// Frontend version: Q030
 'use strict';
 let mode='salary',indices=[],taxRevision=0,cpiRevision=0,taxController=null,cpiController=null,cpiWasCleared=false;
-function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''})}
-function invalidateTax(immediate=false){taxRevision++;taxController?.abort();ResultPanels.hide('tax-result',immediate);$('tax-error').textContent=''}
+function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''});InputFields.reset(form)}
+function invalidateTax(immediate=false){$('tax-transfer-note').hidden=true;taxRevision++;taxController?.abort();ResultPanels.hide('tax-result',immediate);$('tax-error').textContent=''}
 function invalidateCpi(immediate=false){cpiRevision++;cpiController?.abort();ResultPanels.hide('cpi-result',immediate);$('cpi-error').textContent=''}
-function clearTax(focus=true){invalidateTax(!focus);blankInputs('tax-form');if(focus)$('year').focus()}
+function clearTax(focus=true){$('tax-transfer-note').hidden=true;invalidateTax(!focus);blankInputs('tax-form');if(focus)$('year').focus()}
 function clearCpi(focus=true){invalidateCpi(!focus);cpiWasCleared=true;blankInputs('cpi-form');if(focus)$('amount').focus()}
-function setTaxMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(button=>{button.classList.toggle('selected',button.dataset.mode===mode);button.setAttribute('aria-pressed',String(button.dataset.mode===mode))});$('salary-field').hidden=mode==='pension';$('salary').required=mode!=='pension';['pension-field','exemption-field'].forEach(id=>$(id).hidden=mode==='salary');$('pension').required=$('exemption').required=mode!=='salary'}
+function setTaxMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(button=>{button.classList.toggle('selected',button.dataset.mode===mode);button.setAttribute('aria-pressed',String(button.dataset.mode===mode))});$('salary-field').hidden=mode==='pension';$('salary').required=mode!=='pension';['pension-field','exemption-field'].forEach(id=>$(id).hidden=mode==='salary');$('pension').required=$('exemption').required=mode!=='salary';InputFields.refreshTaxMode()}
 document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{invalidateTax();setTaxMode(button.dataset.mode)}));
 $('tax-clear').onclick=()=>clearTax();$('cpi-clear').onclick=()=>clearCpi();
 $('tax-form').addEventListener('input',()=>invalidateTax());
 $('cpi-form').addEventListener('input',event=>{if(['start','end'].includes(event.target.id))cpiWasCleared=true;invalidateCpi()});
 $('tax-form').onsubmit=event=>{
- event.preventDefault();if($('tax-submit').disabled)return;$('tax-error').textContent='';const epoch=Auth.epoch,revision=taxRevision,controller=new AbortController();taxController=controller;
- const input={mode,year:$('year').value,period:$('period').value,salary:$('salary').value,pension:$('pension').value,points:$('points').value,exemption:$('exemption').value};
+ event.preventDefault();if($('tax-submit').disabled||!InputFields.validateForm('tax-form'))return;$('tax-error').textContent='';const epoch=Auth.epoch,revision=taxRevision,controller=new AbortController();taxController=controller;
+ const input={mode,year:$('year').value,period:$('period').value,salary:InputFields.raw('salary'),pension:InputFields.raw('pension'),points:$('points').value,exemption:$('exemption').value};
  return busy($('tax-submit'),async()=>{ResultPanels.hide('tax-result',true);
  try{const result=await API.call('tax.calculate',{input},{signal:controller.signal});if(epoch!==Auth.epoch||revision!==taxRevision||controller.signal.aborted)return;ResultPanels.show('tax-result',TaxResult.render(result,input))}
  catch(error){if(epoch===Auth.epoch&&revision===taxRevision&&!controller.signal.aborted){$('tax-error').textContent=error.message;ResultPanels.hide('tax-result')}}
@@ -30,14 +30,14 @@ async function loadCpi(){
 }
 $('refresh').onclick=loadCpi;
 $('cpi-form').onsubmit=event=>{
- event.preventDefault();if($('cpi-submit').disabled)return;$('cpi-error').textContent='';const epoch=Auth.epoch,revision=cpiRevision,controller=new AbortController();cpiController=controller;
- const input={method:'known-date',amount:$('amount').value,start:$('start').value,end:$('end').value,floor:$('floor').checked};
+ event.preventDefault();if($('cpi-submit').disabled||!InputFields.validateForm('cpi-form'))return;$('cpi-error').textContent='';const epoch=Auth.epoch,revision=cpiRevision,controller=new AbortController();cpiController=controller;
+ const input={method:'known-date',amount:InputFields.raw('amount'),start:$('start').value,end:$('end').value,floor:$('floor').checked};
  return busy($('cpi-submit'),async()=>{ResultPanels.hide('cpi-result',true);
  try{const data=await API.call('cpi.calculate',input,{signal:controller.signal});if(epoch!==Auth.epoch||revision!==cpiRevision||controller.signal.aborted)return;ResultPanels.show('cpi-result',CpiResult.render(data))}
  catch(error){if(epoch===Auth.epoch&&revision===cpiRevision&&!controller.signal.aborted){$('cpi-error').textContent=error.message;ResultPanels.hide('cpi-result')}}
  finally{if(cpiController===controller){cpiController=null;$('cpi-result').removeAttribute('aria-busy')}}},'מחשב…')
 };
-document.addEventListener('session-ready',async()=>{const epoch=Auth.epoch;if(Auth.can('tax'))try{const t=await API.call('tax.meta');if(epoch!==Auth.epoch)return;$('tax-status').textContent='נתונים מאומתים מהשרת · '+t.verifiedAt;$('exemption').max=t.maxExemptionPercent;$('pension-note').textContent='תקרת קצבה מזכה: '+money(t.pensionCeilingMonthly)+' לחודש. פטור מרבי: '+t.maxExemptionPercent+'%. יש להזין אחוז אישי לפי אישור.'}catch(error){if(epoch===Auth.epoch)$('tax-error').textContent=error.message}if(epoch===Auth.epoch&&Auth.can('cpi'))loadCpi()});
+document.addEventListener('session-ready',async()=>{const epoch=Auth.epoch;if(Auth.can('tax'))try{const t=await API.call('tax.meta');if(epoch!==Auth.epoch)return;$('tax-status').textContent='נתונים מאומתים מהשרת · '+t.verifiedAt;$('exemption').max=t.maxExemptionPercent;InputFields.refreshTaxMode();$('pension-note').textContent='תקרת קצבה מזכה: '+money(t.pensionCeilingMonthly)+' לחודש. פטור מרבי: '+t.maxExemptionPercent+'%. יש להזין אחוז אישי לפי אישור.'}catch(error){if(epoch===Auth.epoch)$('tax-error').textContent=error.message}if(epoch===Auth.epoch&&Auth.can('cpi'))loadCpi()});
 document.addEventListener('session-cleared',()=>{clearTax(false);clearCpi(false);indices=[];$('start').replaceChildren();$('end').replaceChildren();$('start').disabled=$('end').disabled=$('cpi-submit').disabled=true;setTaxMode('salary')});
 setTaxMode(mode);ResultPanels.hide('tax-result',true);ResultPanels.hide('cpi-result',true);
 
