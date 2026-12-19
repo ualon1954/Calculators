@@ -1,4 +1,4 @@
-// Frontend version: Q031
+// Frontend version: Q032
 'use strict';
 const SpreadUI=(()=>{
  let revision=0,controller=null,last=null,selected=0;const money=value=>TaxResult.currency(value,0),percent=value=>new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(value*100)+'%';
