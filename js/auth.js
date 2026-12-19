@@ -1,4 +1,4 @@
-// Frontend version: Q032
+// Frontend version: Q036
 'use strict';
 const Auth={user:null,lastActivity:Date.now(),epoch:0,
 can(permission){return !!this.user?.permissions.includes(permission)},

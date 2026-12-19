@@ -23,6 +23,9 @@ js/grant-spread.js
 js/input-fields.js
 js/login-gate.js
 js/navigation.js
+js/property-cpi.js
+js/property-gain.js
+js/property-groups.js
 js/result-panels.js
 js/retirement.js
 js/tax-result.js

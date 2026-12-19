@@ -1,7 +1,7 @@
-// Frontend version: Q032
+// Frontend version: Q036
 'use strict';
 const InputFields=(()=>{
- const moneyIds=['salary','pension','amount','retirement-grants','retirement-capitalization','retirement-prior190','spread-amount','spread-other','spread-pension'],numericIds=['points','exemption'],ids=[...moneyIds,...numericIds];
+ const moneyIds=["property-buy","property-sell","property-purchaseTax","property-buyLegal","property-buyBroker","property-buyOther","property-renovation","property-sellLegal","property-sellBroker","property-sellOther",'salary','pension','amount','retirement-grants','retirement-capitalization','retirement-prior190','spread-amount','spread-other','spread-pension'],numericIds=['points','exemption'],ids=[...moneyIds,...numericIds];
  const raw=id=>$(id).value.replace(/,/g,'');
  function format(field){const value=field.value,plain=value.replace(/,/g,'');if(!/^\d*(?:\.\d{0,2})?$/.test(plain))return;const position=field.selectionStart,offset=position==null?null:value.slice(0,position).replace(/,/g,'').length,parts=plain.split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');field.value=parts.join('.');if(offset!==null&&typeof field.setSelectionRange==='function'){let seen=0,caret=0;while(caret<field.value.length&&seen<offset){if(field.value[caret]!==',')seen++;caret++}field.setSelectionRange(caret,caret)}}
  function message(field,text){field.setCustomValidity(text);field.setAttribute('aria-invalid',String(!!text));const hint=$(field.id+'-validation');hint.textContent=text;hint.hidden=!text}
