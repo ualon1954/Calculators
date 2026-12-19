@@ -1,4 +1,4 @@
-// Frontend version: Q038
+// Frontend version: Q039
 'use strict';
 (()=>{
  const form=$('property-form'),groups=Array.from(form.querySelectorAll('.property-input-group'));

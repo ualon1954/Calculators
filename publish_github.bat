@@ -41,6 +41,7 @@ for /f "delims=" %%U in ('git rev-parse --abbrev-ref --symbolic-full-name "@{u}"
 if not defined CALCULATORS_UPSTREAM goto upstream_error
 git merge --no-edit "%CALCULATORS_UPSTREAM%"
 if errorlevel 1 goto merge_error
+:publish_push
 git push
 if errorlevel 1 goto push_error
 echo Published %CALCULATORS_PUBLISH_VERSION%
@@ -48,6 +49,30 @@ exit /b 0
 :merge_error
 git rev-parse -q --verify MERGE_HEAD >nul 2>&1
 if errorlevel 1 goto conflict_error
+rem Only the already-authorized custom domain can be resolved automatically.
+set "CALCULATORS_CNAME_CONFLICT="
+for /f "delims=" %%F in ('git diff --name-only --diff-filter=U') do (
+  if not "%%F"=="CNAME" goto merge_abort
+  set "CALCULATORS_CNAME_CONFLICT=1"
+)
+if not defined CALCULATORS_CNAME_CONFLICT goto merge_abort
+git show HEAD:CNAME >nul 2>&1
+if errorlevel 1 goto merge_abort
+set "CALCULATORS_DOMAIN_VALID="
+for /f "delims=" %%D in ('git show HEAD:CNAME') do (
+  if not "%%D"=="ualondev.com" goto merge_abort
+  set "CALCULATORS_DOMAIN_VALID=1"
+)
+if not defined CALCULATORS_DOMAIN_VALID goto merge_abort
+echo Resolving CNAME using the configured domain ualondev.com...
+git checkout --ours -- CNAME
+if errorlevel 1 goto merge_abort
+git add -- CNAME
+if errorlevel 1 goto merge_abort
+git commit --no-edit
+if errorlevel 1 goto merge_abort
+goto publish_push
+:merge_abort
 git merge --abort
 if errorlevel 1 goto abort_error
 :conflict_error

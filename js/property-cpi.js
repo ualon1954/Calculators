@@ -1,4 +1,4 @@
-// Frontend version: Q038
+// Frontend version: Q039
 'use strict';
 const PropertyCpiSync={
  async calculate(input,{signal}={}){
