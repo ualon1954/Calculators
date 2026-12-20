@@ -1,4 +1,4 @@
-// Frontend version: Q052
+// Frontend version: Q053
 'use strict';
 const $=id=>document.getElementById(id),money=x=>'\u2066'+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x)+'\u00a0₪\u2069';
 const detail=(k,v)=>'<div class="detail"><span>'+k+'</span><strong>'+v+'</strong></div>';
