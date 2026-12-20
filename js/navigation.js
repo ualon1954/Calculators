@@ -1,4 +1,4 @@
-// Frontend version: Q050
+// Frontend version: Q051
 'use strict';
 (()=>{
  const header=document.getElementById('app-header'),toggle=document.getElementById('mobile-menu-toggle'),nav=document.getElementById('main-navigation'),mobile=matchMedia('(max-width:1760px)');

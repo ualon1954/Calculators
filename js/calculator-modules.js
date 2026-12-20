@@ -1,4 +1,4 @@
-// Frontend version: Q050
+// Frontend version: Q051
 'use strict';
 const CalculatorModules=(()=>{
  let instance=null,pending=null;

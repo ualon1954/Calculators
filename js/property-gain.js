@@ -1,4 +1,4 @@
-// Frontend version: Q050
+// Frontend version: Q051
 'use strict';
 const PropertyGainUI=(()=>{
  const labels={purchaseTax:'מס רכישה',buyLegal:'עורך דין ברכישה',buyBroker:'תיווך ברכישה',buyOther:'הוצאות רכישה נוספות',renovation:'שיפוצים',sellLegal:'עורך דין במכירה',sellBroker:'תיווך במכירה',sellOther:'הוצאות מכירה נוספות'},keys=Object.keys(labels);let revision=0,controller=null;
