@@ -11,11 +11,17 @@ css/style.css
 favicon.svg
 github-files.txt
 index.html
+js/admin-contact.js
 js/admin.js
 js/api.js
 js/app.js
+js/audit.js
 js/auth.js
+js/bmi-engine.js
+js/bmi.js
 js/calculator-help.js
+js/calculator-modules.js
+js/category-navigation.js
 js/config.js
 js/cpi-result.js
 js/cpi-sync.js
@@ -30,6 +36,8 @@ js/property-groups.js
 js/property-renovations.js
 js/result-panels.js
 js/retirement.js
+js/simulation.js
+js/system-status.js
 js/tax-result.js
 js/version.js
 js/view-router.js

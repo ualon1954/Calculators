@@ -1,4 +1,4 @@
-// Frontend version: Q039
+// Frontend version: Q049
 'use strict';
 let mode='salary',indices=[],taxRevision=0,cpiRevision=0,taxController=null,cpiController=null,cpiWasCleared=false;
 function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''});InputFields.reset(form);if(typeof DateFields!=='undefined')DateFields.refresh()}
@@ -21,8 +21,8 @@ $('tax-form').onsubmit=event=>{
 };
 async function loadCpi(){
  const epoch=Auth.epoch;invalidateCpi();return busy($('refresh'),async()=>{try{
- let data;try{data=await API.call('cpi.data')}catch(error){if(error.code==='NO_DATA'&&Auth.user?.role==='admin'&&!CpiSync.attempted){await CpiSync.sync();data=await API.call('cpi.data')}else throw error}
- if(epoch!==Auth.epoch)return;if((data.warning||Date.now()-new Date(data.updatedAt).getTime()>36*60*60*1000)&&Auth.user?.role==='admin'&&!CpiSync.attempted){try{await CpiSync.sync();data=await API.call('cpi.data')}catch(error){CpiSync.show(error.message,true)}}if(epoch!==Auth.epoch)return;
+ let data;try{data=await API.call('cpi.data')}catch(error){if(error.code==='NO_DATA'&&Auth.user?.role==='admin'&&!Auth.simulationAdmin&&!CpiSync.attempted){await CpiSync.sync();data=await API.call('cpi.data')}else throw error}
+ if(epoch!==Auth.epoch)return;if((data.warning||Date.now()-new Date(data.updatedAt).getTime()>36*60*60*1000)&&Auth.user?.role==='admin'&&!Auth.simulationAdmin&&!CpiSync.attempted){try{await CpiSync.sync();data=await API.call('cpi.data')}catch(error){CpiSync.show(error.message,true)}}if(epoch!==Auth.epoch)return;
  indices=data.indices.sort((a,b)=>a.month.localeCompare(b.month));if(!indices.length)throw Error('אין נתוני מדד');
  const latest=indices.at(-1),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jerusalem'}).format(new Date());for(const id of ['start','end']){$(id).disabled=false;$(id).max=today}if(!cpiWasCleared&&!$('end').value)$('end').value=today;$('cpi-submit').disabled=false;
  $('cpi-status').textContent='מדד אחרון: '+latest.month+' · עודכן: '+new Date(data.updatedAt).toLocaleString('he-IL')+(data.warning?' · '+data.warning:'');

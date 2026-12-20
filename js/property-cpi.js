@@ -1,9 +1,9 @@
-// Frontend version: Q039
+// Frontend version: Q049
 'use strict';
 const PropertyCpiSync={
  async calculate(input,{signal}={}){
   const epoch=Auth.epoch,check=()=>{if(signal?.aborted||epoch!==Auth.epoch)throw Error('החישוב בוטל')};
-  check();try{return await API.call('property.calculate',{input},{signal})}catch(error){check();if(error.code!=='HISTORIC_CPI_UNAVAILABLE')throw error;if(Auth.user?.role!=='admin')throw Error('משיכת המדדים בשרת נכשלה. יש לבקש ממנהל המערכת להריץ את החישוב פעם אחת כדי להשלים את המדדים.');}
+  check();try{return await API.call('property.calculate',{input},{signal})}catch(error){check();if(error.code!=='HISTORIC_CPI_UNAVAILABLE')throw error;if(Auth.simulationAdmin)throw Error('לא ניתן להשלים מדדים דרך הדפדפן בתצוגה כמשתמש. יש לחזור למנהל ולהשלים את המדדים תחילה.');if(Auth.user?.role!=='admin')throw Error('משיכת המדדים בשרת נכשלה. יש לבקש ממנהל המערכת להריץ את החישוב פעם אחת כדי להשלים את המדדים.');}
   $('property-progress').textContent='משלים מדדים היסטוריים דרך הדפדפן…';
   const {months}=await API.call('property.cpi.months',{input},{signal});check();
   if(!Array.isArray(months)||!months.length||months.length>29||months.some(m=>!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)))throw Error('רשימת המדדים שהתקבלה אינה תקינה');
