@@ -1,4 +1,4 @@
-// Frontend version: Q049
+// Frontend version: Q050
 'use strict';
 const AdminContact=(()=>{
  let revision=0;

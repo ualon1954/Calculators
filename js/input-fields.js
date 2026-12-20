@@ -1,4 +1,4 @@
-// Frontend version: Q049
+// Frontend version: Q050
 'use strict';
 const InputFields=(()=>{
  const moneyIds=["property-buy","property-sell","property-purchaseTax","property-buyLegal","property-buyBroker","property-buyOther","property-renovation","property-sellLegal","property-sellBroker","property-sellOther",'salary','pension','amount','retirement-grants','retirement-capitalization','retirement-prior190','spread-amount','spread-other','spread-pension'],numericIds=['points','exemption'],ids=[...moneyIds,...numericIds];
