@@ -1,4 +1,4 @@
-// Frontend version: Q051
+// Frontend version: Q052
 'use strict';
 const CategoryNavigation=(()=>{
  const definitions=[{id:'financial',permissions:['tax','retirement','spreading','property','cpi']},{id:'medical',permissions:['bmi']}],nav=$('main-navigation');let opened='',signature='';

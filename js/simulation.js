@@ -1,4 +1,4 @@
-// Frontend version: Q051
+// Frontend version: Q052
 'use strict';
 const Simulation=(()=>{
  const dialog=$('simulation-dialog'),banner=$('simulation-banner');let switching=false,revision=0,returnView='users';
