@@ -1,4 +1,4 @@
-// Frontend version: Q053
+// Frontend version: Q054
 'use strict';
 export const BmiCalculator={
  category(value){return value<18.5?{key:'under',label:'תת־משקל'}:value<25?{key:'normal',label:'בטווח התקין'}:value<30?{key:'over',label:'עודף משקל'}:{key:'high',label:'השמנה'}},

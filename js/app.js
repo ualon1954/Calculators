@@ -1,4 +1,4 @@
-// Frontend version: Q053
+// Frontend version: Q054
 'use strict';
 let mode='salary',indices=[],taxRevision=0,cpiRevision=0,taxController=null,cpiController=null,cpiWasCleared=false;
 function blankInputs(form){$(form).querySelectorAll('input,select,textarea').forEach(field=>{if(['checkbox','radio'].includes(field.type))field.checked=false;else field.value=''});InputFields.reset(form);if(typeof DateFields!=='undefined')DateFields.refresh()}
@@ -31,7 +31,7 @@ async function loadCpi(){
 $('refresh').onclick=loadCpi;
 $('cpi-form').onsubmit=event=>{
  event.preventDefault();if($('cpi-submit').disabled||!InputFields.validateForm('cpi-form'))return;$('cpi-error').textContent='';const epoch=Auth.epoch,revision=cpiRevision,controller=new AbortController();cpiController=controller;
- const input={method:'known-date',amount:InputFields.raw('amount'),start:$('start').value,end:$('end').value,floor:$('floor').checked};
+ const input={method:'known-date',amount:InputFields.raw('amount'),start:$('start').value,end:$('end').value,floor:false};
  return busy($('cpi-submit'),async()=>{ResultPanels.hide('cpi-result',true);
  try{const data=await API.call('cpi.calculate',input,{signal:controller.signal});if(epoch!==Auth.epoch||revision!==cpiRevision||controller.signal.aborted)return;ResultPanels.show('cpi-result',CpiResult.render(data))}
  catch(error){if(epoch===Auth.epoch&&revision===cpiRevision&&!controller.signal.aborted){$('cpi-error').textContent=error.message;ResultPanels.hide('cpi-result')}}
