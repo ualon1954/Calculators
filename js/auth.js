@@ -1,4 +1,4 @@
-// Frontend version: Q055
+// Frontend version: Q058
 'use strict';
 const Auth={user:null,simulationAdmin:null,lastActivity:Date.now(),epoch:0,
 can(permission){return !!this.user?.permissions.includes(permission)},

@@ -1,4 +1,4 @@
-// Frontend version: Q055
+// Frontend version: Q058
 'use strict';
 const PropertyRenovations=(()=>{
  const container=$('property-renovation-rows'),add=$('property-renovation-add'),form=$('property-form');let serial=0;

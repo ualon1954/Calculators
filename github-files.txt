@@ -6,7 +6,7 @@ CNAME
 README_PUBLISH_HE.html
 README_PUBLISH_HE.txt
 UPGRADE_HE.txt
-VERSION_CHECK_Q055.txt
+VERSION_CHECK_Q058.txt
 check_publish.bat
 css/style.css
 favicon.svg
@@ -24,6 +24,7 @@ js/calculator-help.js
 js/calculator-modules.js
 js/category-navigation.js
 js/config.js
+js/cpi-availability.js
 js/cpi-result.js
 js/cpi-sync.js
 js/date-fields.js

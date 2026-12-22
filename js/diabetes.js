@@ -1,4 +1,4 @@
-// Frontend version: Q055
+// Frontend version: Q058
 'use strict';
 export function mount(DiabetesCalculator){
  let initialized=false,tab='a1c',previousUnit='mgdl';const number=(value,digits=1)=>new Intl.NumberFormat('he-IL',{maximumFractionDigits:digits}).format(value),units={mgdl:'מ״ג/ד״ל',mmol:'מילימול/ליטר'};
