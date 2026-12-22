@@ -1,4 +1,4 @@
-// Frontend version: Q058
+// Frontend version: Q059
 'use strict';let editingId=null;
 const roles={admin:'מנהל מערכת',manager:'מנהל נתונים',user:'משתמש'},defaults={"admin":["tax","retirement","spreading","property","cpi","status","refresh","users","audit","bmi","diabetes"],"manager":["tax","retirement","spreading","property","cpi","status","refresh","bmi","diabetes"],"user":["tax","retirement","spreading","property","cpi","bmi","diabetes"]};
 const actionLabels={'auth.login':'כניסה למערכת','auth.login.failed':'ניסיון כניסה שנכשל','auth.bootstrap':'הפעלת מנהל ראשוני','auth.password.changed':'החלפת סיסמה','users.create':'יצירת משתמש','users.update':'עדכון משתמש','data.refresh':'רענון מקורות','cpi.import':'סנכרון מדדים דרך מנהל','auth.default.created':'יצירת מנהל להתקנה ראשונה'};

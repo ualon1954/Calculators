@@ -1,4 +1,4 @@
-// Frontend version: Q058
+// Frontend version: Q059
 'use strict';
 const CalculatorModules=(()=>{
  const entries={bmi:{engine:'bmi-engine',view:'bmi',exportName:'BmiCalculator'},diabetes:{engine:'diabetes-engine',view:'diabetes',exportName:'DiabetesCalculator'}};

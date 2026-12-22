@@ -1,4 +1,4 @@
-// Frontend version: Q058
+// Frontend version: Q059
 'use strict';
 export const DiabetesCalculator={
  number(value){if(!['string','number'].includes(typeof value)||String(value).trim()===''||!Number.isFinite(Number(value))||Number(value)<=0)throw Error('יש להזין ערך מספרי חיובי.');return Number(value)},

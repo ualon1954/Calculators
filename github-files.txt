@@ -6,7 +6,8 @@ CNAME
 README_PUBLISH_HE.html
 README_PUBLISH_HE.txt
 UPGRADE_HE.txt
-VERSION_CHECK_Q058.txt
+VERSION_CHECK_Q059.txt
+apple-touch-icon.png
 check_publish.bat
 css/style.css
 favicon.svg

@@ -1,4 +1,4 @@
-// Frontend version: Q058
+// Frontend version: Q059
 'use strict';
 const CpiResult=(()=>{
  const amount=value=>'<bdi class="cpi-money" dir="ltr"><span class="currency-symbol">₪</span><span>'+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)+'</span></bdi>';

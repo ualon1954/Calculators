@@ -1,4 +1,4 @@
-// Frontend version: Q058
+// Frontend version: Q059
 (function(){
 'use strict';
 const dialog=document.getElementById('login-screen'),message=document.getElementById('login-message'),form=document.getElementById('login-form'),loading=document.getElementById('session-restore');
