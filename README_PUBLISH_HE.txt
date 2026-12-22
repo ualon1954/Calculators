@@ -1,3 +1,5 @@
+מחשבונים Q055 — חבילת פרסום עדכנית
+
 ﻿‏פרסום מחשבונים ל-GitHub — Q048
 
 ‏הקבצים הותאמו לדוגמאות שצורפו מפרויקט ניהול אירועים: publish_github.bat, github-files.txt ו-.gitattributes. אין צורך ב-PowerShell.

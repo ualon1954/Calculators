@@ -1,4 +1,4 @@
-// Frontend version: Q054
+// Frontend version: Q055
 'use strict';
 const ResultPanels={states:new Map(),
 state(id){if(!this.states.has(id))this.states.set(id,{revision:0,animation:null});return this.states.get(id)},

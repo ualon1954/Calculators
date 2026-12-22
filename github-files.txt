@@ -6,6 +6,7 @@ CNAME
 README_PUBLISH_HE.html
 README_PUBLISH_HE.txt
 UPGRADE_HE.txt
+VERSION_CHECK_Q055.txt
 check_publish.bat
 css/style.css
 favicon.svg
@@ -26,6 +27,8 @@ js/config.js
 js/cpi-result.js
 js/cpi-sync.js
 js/date-fields.js
+js/diabetes-engine.js
+js/diabetes.js
 js/grant-spread.js
 js/input-fields.js
 js/login-gate.js

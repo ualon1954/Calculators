@@ -1,4 +1,4 @@
-// Frontend version: Q054
+// Frontend version: Q055
 'use strict';
 export function mount(BmiCalculator){
  const settings={age:{min:20,max:100,initial:50,unit:'שנים',digits:0},height:{min:100,max:230,initial:170,unit:'ס״מ',digits:1},weight:{min:20,max:350,initial:70,unit:'ק״ג',digits:1}},format=(value,digits=1)=>new Intl.NumberFormat('he-IL',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(value);let initialized=false;const current=Object.fromEntries(Object.entries(settings).map(([key,s])=>[key,s.initial]));

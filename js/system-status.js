@@ -1,4 +1,4 @@
-// Frontend version: Q054
+// Frontend version: Q055
 'use strict';
 const SystemStatusView={
  date(value){const d=new Date(value);return value&&Number.isFinite(d.getTime())?new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',year:'numeric'}).format(d):'לא זמין'},
